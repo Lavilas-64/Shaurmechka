@@ -1,0 +1,133 @@
+<div class="max-w-3xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-extrabold tracking-tight text-white mb-8 uppercase text-center">Оформление заказа</h2>
+
+    <!-- Убрали hx-boost="false", чтобы HTMX нормально работал, но если он мешает редиректу, верните hx-boost="false" обратно -->
+    <form method="POST" action="{% url 'orders:checkout' %}" class="space-y-6 bg-[#1a1a1a] p-8 rounded-lg shadow-xl border border-gray-800">
+        {% csrf_token %}
+
+        <!-- Блок с ошибками (если форма невалидна) -->
+        {% if form.errors %}
+            <div class="bg-red-900 border border-red-700 text-red-100 px-4 py-3 rounded relative mb-6">
+                <strong class="font-bold">Пожалуйста, исправьте ошибки ниже:</strong>
+                <ul class="mt-2 list-disc list-inside text-sm">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li>{{ field.label }}: {{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <!-- Сетка полей -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Имя -->
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">First name</label>
+                {{ form.first_name }}
+            </div>
+            <!-- Фамилия -->
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Last name</label>
+                {{ form.last_name }}
+            </div>
+
+            <!-- Email (на всю ширину) -->
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                {{ form.email }}
+            </div>
+
+            <!-- Компания -->
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-300 mb-2">Company (optional)</label>
+                {{ form.company }}
+            </div>
+
+            <!-- Адрес 1 -->
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-300 mb-2">Address Line 1</label>
+                {{ form.address1 }}
+            </div>
+
+            <!-- Адрес 2 -->
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-300 mb-2">Address Line 2 (optional)</label>
+                {{ form.address2 }}
+            </div>
+
+            <!-- Город -->
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">City</label>
+                {{ form.city }}
+            </div>
+
+            <!-- Страна -->
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Country</label>
+                {{ form.country }}
+            </div>
+
+            <!-- Регион -->
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">State/Province</label>
+                {{ form.province }}
+            </div>
+
+            <!-- Индекс -->
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Postal Code</label>
+                {{ form.postal_code }}
+            </div>
+
+            <!-- Телефон -->
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-300 mb-2">Phone</label>
+                {{ form.phone }}
+            </div>
+        </div>
+
+        <!-- Оплата -->
+        <div class="mt-8 pt-6 border-t border-gray-800">
+            <h3 class="text-lg font-bold text-white mb-4">Способ оплаты</h3>
+            <div class="bg-[#0f0f0f] border border-gray-700 rounded-lg p-4 flex items-center space-x-3 cursor-pointer hover:border-gray-500 transition-colors">
+                <input type="radio" name="payment_provider" value="yookassa" checked class="w-5 h-5 text-yellow-500 focus:ring-yellow-500 bg-gray-800 border-gray-600">
+                <label class="text-gray-200 font-medium cursor-pointer">Банковская карта (ЮKassa)</label>
+            </div>
+        </div>
+
+        <!-- Кнопка -->
+        <div class="mt-8">
+            <button type="submit" class="w-full bg-[#ffcc00] text-black py-4 px-6 text-lg font-bold uppercase hover:bg-yellow-400 transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2 focus:ring-offset-gray-900">
+                Перейти к оплате
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- ВАЖНО: Переопределяем стили для инпутов, так как form.as_p или form.as_div могут выдавать дефолтные стили -->
+<style>
+    /* Если ваши классы из forms.py не срабатывают, этот CSS принудительно сделает их темными */
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="tel"] {
+        width: 100%;
+        background-color: #0f0f0f;
+        border: 1px solid #333;
+        color: #fff;
+        padding: 12px 16px;
+        border-radius: 4px;
+        transition: border-color 0.2s;
+    }
+    form input[type="text"]:focus,
+    form input[type="email"]:focus,
+    form input[type="tel"]:focus {
+        outline: none;
+        border-color: #ffcc00;
+    }
+    form input:read-only {
+        background-color: #222;
+        color: #888;
+        cursor: not-allowed;
+    }
+</style>
